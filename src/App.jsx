@@ -1553,7 +1553,8 @@ function HomeView({ onNew, onLibrary, onContinue, onReflectVerseOfDay, onQuickPo
           onClick={() => {
             if (latestReady) return onOpenReadyToPost(latestReady.id);
             if (latest) return onOpen(latest.id);
-            onContinue();
+            if (hasActive) return onContinue();
+            return onNew();
           }}
           className="w-full py-3.5 rounded-2xl bg-slate-900 text-white text-sm font-extrabold btn-spring flex items-center justify-center gap-2"
         >
